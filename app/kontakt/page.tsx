@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Phone, Mail, MapPin, Clock, Shield, Star, Lock } from "lucide-react";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { QuoteForm }    from "@/components/forms/QuoteForm";
+import { Button } from "@/components/ui/Button";
 import { MapSection }   from "@/components/sections/MapSection";
-import { WHATSAPP_URL } from "@/lib/constants";
+import { LEAD_URL, WHATSAPP_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/kontakt" },
@@ -144,7 +144,7 @@ export default function KontaktPage() {
               </div>
             </div>
 
-            {/* Right: multi-step form (3/5) */}
+            {/* Right: quote request (3/5) */}
             <div className="lg:col-span-3">
               <div className="bg-white rounded-2xl p-8 lg:p-10 border border-navy/8 shadow-elegant">
                 <div className="mb-6 pb-6 border-b border-navy/8 flex items-center justify-between">
@@ -162,7 +162,9 @@ export default function KontaktPage() {
                     ))}
                   </div>
                 </div>
-                <QuoteForm />
+                <Button href={LEAD_URL} external>
+                  Umzugsanfrage starten
+                </Button>
               </div>
             </div>
           </div>
